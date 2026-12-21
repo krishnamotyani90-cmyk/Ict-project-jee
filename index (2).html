@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PageTurner is an online bookstore where you can browse and manage a catalog of famous books.">
+    <title>PageTurner - Online Bookstore Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero {
+            background: linear-gradient(#2f5d50, #244a40);
+            color: #fff8e7;
+            text-align: center;
+            padding: 80px 20px;
+            border-bottom: 6px solid #c9a24d;
+        }
+
+        .hero h2 {
+            font-size: 40px;
+            color: #fff8e7;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 28px;
+            font-size: 18px;
+        }
+
+        .bigButton {
+            display: inline-block;
+            background: #c9a24d;
+            color: #3b2418;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+        }
+
+        .bigButton:hover {
+            background: #e8c872;
+        }
+
+        @media (max-width: 700px) {
+            .hero h2 { font-size: 28px; }
+            .hero { padding: 50px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <img src="assets/images/logo.svg" alt="PageTurner logo" width="50" height="50">
+            <div>
+                <h1>PageTurner</h1>
+                <p style="color: #e8c872; font-style: italic; font-size: 14px;">Every page, a new world.</p>
+            </div>
+        </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#catalog">Books</a>
+            <a href="#add">Add Book</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="home" class="hero">
+            <h2>Find Your Next Favourite Read</h2>
+            <p>Browse famous books from India and around the world, and manage the whole catalog from one simple page.</p>
+            <a class="bigButton" href="#catalog">Browse Books</a>
+        </section>
+
+        <section id="about">
+            <h2 class="sectionTitle">About PageTurner</h2>
+            <p class="intro">PageTurner is a friendly online bookstore built for book lovers. Our catalog has bestsellers, classics and local favourites, and the store owner can keep it up to date in just a few clicks.</p>
+            <div class="cards">
+                <article class="card">
+                    <h3>📖 Wide Collection</h3>
+                    <p>Over 25 famous titles, from Wings of Fire and Godan to Harry Potter and Atomic Habits.</p>
+                </article>
+                <article class="card">
+                    <h3>🔎 Quick Search</h3>
+                    <p>Type a title or an author name and the catalog shows matching books instantly.</p>
+                </article>
+                <article class="card">
+                    <h3>✏️ Easy Management</h3>
+                    <p>Add new books, edit prices and stock, or remove old titles without any technical skills.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="catalog">
+            <h2 class="sectionTitle">Our Books</h2>
+            <div class="box">
+                <input type="text" id="search" placeholder="Search by title or author">
+                <div class="topRow">
+                    <p>Total Books: <span id="total">0</span></p>
+                    <button class="reset" id="resetButton">Reset Sample Books</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookList"></tbody>
+                </table>
+                <p id="emptyMessage">No books found.</p>
+            </div>
+        </section>
+
+        <section id="add">
+            <h2 class="sectionTitle" id="formTitle">Add New Book</h2>
+            <div class="box narrow">
+                <label for="title">Book Title</label>
+                <input type="text" id="title" placeholder="e.g. The Alchemist">
+
+                <label for="author">Author Name</label>
+                <input type="text" id="author" placeholder="e.g. Paulo Coelho">
+
+                <label for="price">Price (Rs)</label>
+                <input type="number" id="price" placeholder="e.g. 299">
+
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" placeholder="e.g. 20">
+
+                <button id="saveButton">Add Book</button>
+                <button class="reset" id="clearButton">Clear</button>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="sectionTitle">Contact Us</h2>
+            <div class="contactGrid">
+                <div class="box">
+                    <h3>Visit or Call Us</h3>
+                    <p>📍 123 Library Street, Book City</p>
+                    <p>📧 contact@pageturner.example</p>
+                    <p>📞 +00 123 456 7890</p>
+                    <p>🕒 Monday to Saturday, 10 AM to 8 PM</p>
+                </div>
+
+                <form class="box" id="contactForm" novalidate>
+                    <h3>Send Us a Message</h3>
+
+                    <label for="contactName">Your Name</label>
+                    <input type="text" id="contactName" placeholder="Your full name">
+                    <span class="error" id="nameError"></span>
+
+                    <label for="contactEmail">Your Email</label>
+                    <input type="email" id="contactEmail" placeholder="name@example.com">
+                    <span class="error" id="emailError"></span>
+
+                    <label for="contactMessage">Message</label>
+                    <textarea id="contactMessage" placeholder="Write your message here"></textarea>
+                    <span class="error" id="messageError"></span>
+
+                    <button type="submit">Send Message</button>
+                    <p id="successMessage"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 PageTurner Online Bookstore | CSP-111 ICT Lab 13</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
