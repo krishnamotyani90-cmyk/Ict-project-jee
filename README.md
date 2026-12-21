@@ -70,6 +70,6 @@ No installation is needed because the project uses only HTML, CSS and JavaScript
 
 ## Author
 
-- Name: your name
-- Student ID: your ID
-- Faculty: Muhammad Musab
+- Name: Kirshna motyani
+- Student ID: 42754
+- Faculty: Kauser ma"am
